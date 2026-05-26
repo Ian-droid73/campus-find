@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Search Items — CampusFind</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-logo"><span class="logo-icon">◈</span>CampusFind</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="search.html" class="active">Search</a></li>
+        <li><a href="report-lost.html">Report Lost</a></li>
+        <li><a href="report-found.html">Report Found</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="search-page">
+    <div class="search-container">
+
+      <div class="search-header">
+        <div class="section-tag">Item Database</div>
+        <h1>Search Lost &amp; Found</h1>
+        <p>Search through all reported items using keywords, category, or location.</p>
+      </div>
+
+      <!-- Search bar -->
+      <div class="search-box-wrapper">
+        <svg class="search-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input type="search" id="searchInput" placeholder="Search by item name, description, or location…" autocomplete="off"/>
+      </div>
+
+      <!-- Filters -->
+      <div class="search-filters">
+        <button class="tab active" data-type="all">All Items</button>
+        <button class="tab" data-type="lost">Lost Only</button>
+        <button class="tab" data-type="found">Found Only</button>
+        <select class="form-select" id="categoryFilter" style="width:auto;padding:8px 14px;font-size:13px;border-radius:8px;">
+          <option value="">All Categories</option>
+          <option value="electronics">Electronics</option>
+          <option value="bags">Bags</option>
+          <option value="clothing">Clothing</option>
+          <option value="accessories">Accessories</option>
+          <option value="stationery">Stationery</option>
+          <option value="sports">Sports</option>
+        </select>
+        <select class="form-select" id="locationFilter" style="width:auto;padding:8px 14px;font-size:13px;border-radius:8px;">
+          <option value="">All Locations</option>
+          <option>Main Library</option>
+          <option>Science Block</option>
+          <option>Arts Faculty</option>
+          <option>Main Cafeteria</option>
+          <option>Sports Complex</option>
+          <option>Computer Lab</option>
+          <option>Administration Block</option>
+          <option>Parking Lot</option>
+          <option>Student Centre</option>
+          <option>Lecture Hall A</option>
+          <option>Lecture Hall B</option>
+          <option>Lecture Hall C</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <p class="results-info" id="resultsInfo">Loading items…</p>
+      <div class="items-grid" id="searchGrid"></div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><span class="logo-icon">◈</span> CampusFind</div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="report-lost.html">Report Lost</a>
+        <a href="report-found.html">Report Found</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/firebase-config.js"></script>
+  <script type="module" src="../js/search.js"></script>
+  <script src="../js/nav.js"></script>
+</body>
+</html>

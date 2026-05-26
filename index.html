@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFind — Lost & Found System</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════
+       NAVIGATION BAR
+  ════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">◈</span>
+        CampusFind
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="pages/search.html">Search</a></li>
+        <li><a href="pages/report-lost.html">Report Lost</a></li>
+        <li><a href="pages/report-found.html">Report Found</a></li>
+      </ul>
+      <!-- Hamburger for mobile -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════
+       HERO SECTION
+  ════════════════════════════════ -->
+  <section class="hero">
+    <!-- Animated background blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">🎓 University Lost &amp; Found Portal</div>
+      <h1 class="hero-title">
+        Lost something on<br />
+        <span class="gradient-text">campus?</span>
+        <br />We'll help you find it.
+      </h1>
+      <p class="hero-subtitle">
+        Report lost or found items, get AI-powered match suggestions,
+        and reunite students with their belongings — all in one place.
+      </p>
+      <div class="hero-actions">
+        <a href="pages/report-lost.html" class="btn btn-primary">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8" />
+            <path d="M21 21l-4.35-4.35" />
+          </svg>
+          Report Lost Item
+        </a>
+        <a href="pages/report-found.html" class="btn btn-secondary">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          Report Found Item
+        </a>
+        <a href="pages/search.html" class="btn btn-ghost">
+          Browse All Items →
+        </a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="hero-stats">
+        <div class="stat-pill" id="statTotal"><span class="stat-num">—</span><span>Items Listed</span></div>
+        <div class="stat-pill" id="statLost"><span class="stat-num">—</span><span>Lost</span></div>
+        <div class="stat-pill" id="statFound"><span class="stat-num">—</span><span>Found</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="floating-card fc1">
+        <div class="fc-icon">🎒</div>
+        <div class="fc-text"><strong>Black Backpack</strong><br /><small>Library, 2nd Floor</small></div>
+        <div class="fc-tag lost">Lost</div>
+      </div>
+      <div class="floating-card fc2">
+        <div class="fc-icon">📱</div>
+        <div class="fc-text"><strong>iPhone 14 Pro</strong><br /><small>Cafeteria</small></div>
+        <div class="fc-tag found">Found</div>
+      </div>
+      <div class="floating-card fc3">
+        <div class="fc-icon">🔑</div>
+        <div class="fc-text"><strong>Key Bundle</strong><br /><small>Parking Lot B</small></div>
+        <div class="fc-tag found">Found</div>
+      </div>
+      <div class="floating-card fc4">
+        <div class="fc-icon">💻</div>
+        <div class="fc-text"><strong>Laptop Charger</strong><br /><small>Computer Lab</small></div>
+        <div class="fc-tag lost">Lost</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       HOW IT WORKS
+  ════════════════════════════════ -->
+  <section class="how-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Simple Process</div>
+        <h2>How CampusFind Works</h2>
+        <p>Three steps to reunite with your lost belongings</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card" style="--delay:0s">
+          <div class="step-num">01</div>
+          <div class="step-icon">📋</div>
+          <h3>Report</h3>
+          <p>Submit a detailed report of your lost or found item with photos, location, and contact info.</p>
+        </div>
+        <div class="step-card" style="--delay:.1s">
+          <div class="step-num">02</div>
+          <div class="step-icon">🤖</div>
+          <h3>AI Matching</h3>
+          <p>Our smart keyword engine scans existing reports and suggests possible matches automatically.</p>
+        </div>
+        <div class="step-card" style="--delay:.2s">
+          <div class="step-num">03</div>
+          <div class="step-icon">🤝</div>
+          <h3>Connect</h3>
+          <p>Get notified of matches, contact the other party, and arrange item retrieval on campus.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       RECENT ITEMS (live from Firebase)
+  ════════════════════════════════ -->
+  <section class="recent-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Live Feed</div>
+        <h2>Recent Reports</h2>
+        <p>Latest lost and found submissions from the campus community</p>
+      </div>
+      <div class="filter-tabs">
+        <button class="tab active" data-filter="all">All Items</button>
+        <button class="tab" data-filter="lost">Lost</button>
+        <button class="tab" data-filter="found">Found</button>
+      </div>
+      <div class="items-grid" id="recentItemsGrid">
+        <div class="loading-spinner">
+          <div class="spinner"></div>
+          <p>Loading items…</p>
+        </div>
+      </div>
+      <div class="section-cta">
+        <a href="pages/search.html" class="btn btn-primary">View All Items →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       FOOTER
+  ════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">◈</span> CampusFind
+        <p>Smart Lost &amp; Found for the modern campus.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="pages/search.html">Search</a>
+        <a href="pages/report-lost.html">Report Lost</a>
+        <a href="pages/report-found.html">Report Found</a>
+      </div>
+      <p class="footer-copy">© 2026 CampusFind. Built for IBL 1 Assignment.</p>
+    </div>
+  </footer>
+
+  <!-- Firebase SDK -->
+  <script type="module" src="js/firebase-config.js"></script>
+  <script type="module" src="js/home.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+
+</html>

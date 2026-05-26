@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Report Found Item — CampusFind</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-logo"><span class="logo-icon">◈</span>CampusFind</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="search.html">Search</a></li>
+        <li><a href="report-lost.html">Report Lost</a></li>
+        <li><a href="report-found.html" class="active">Report Found</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="form-page">
+    <div class="form-container">
+
+      <div class="form-header">
+        <!-- Teal accent for Found (vs amber for Lost) -->
+        <span class="section-tag" style="background:rgba(20,184,166,0.1);border-color:rgba(20,184,166,0.25);color:var(--teal);">Found Item</span>
+        <h1>Report a <span style="background:linear-gradient(135deg,var(--teal),#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Found Item</span></h1>
+        <p>You found something on campus? Great! Help reunite it with its owner by submitting a report.</p>
+      </div>
+
+      <div class="form-success" id="formSuccess">✅ Thank you! Your found item has been reported. We're checking for matching lost reports.</div>
+      <div class="form-error"   id="formError">⚠ Something went wrong. Please try again.</div>
+
+      <div class="form-card">
+        <form id="reportForm" novalidate>
+
+          <div class="form-group">
+            <label class="form-label" for="itemName">Item Name <span class="required">*</span></label>
+            <input class="form-input" id="itemName" type="text"
+              placeholder="e.g. iPhone 14 Pro, Blue Backpack…" required maxlength="80"/>
+            <div class="ai-hint" id="aiTagHint">🤖 Auto-detected: <span id="aiTagList"></span></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="description">Description <span class="required">*</span></label>
+            <textarea class="form-textarea" id="description" rows="4"
+              placeholder="Colour, condition, brand, anything notable about the item…" required maxlength="500"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="location">Where did you find it? <span class="required">*</span></label>
+              <select class="form-select" id="location" required>
+                <option value="" disabled selected>Select location…</option>
+                <option>Main Library</option>
+                <option>Science Block</option>
+                <option>Arts Faculty</option>
+                <option>Main Cafeteria</option>
+                <option>Sports Complex</option>
+                <option>Computer Lab</option>
+                <option>Administration Block</option>
+                <option>Parking Lot</option>
+                <option>Student Centre</option>
+                <option>Lecture Hall A</option>
+                <option>Lecture Hall B</option>
+                <option>Lecture Hall C</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="dateFound">Date Found <span class="required">*</span></label>
+              <input class="form-input" id="dateFound" type="date" required/>
+            </div>
+          </div>
+
+          <!-- Where is the item now? -->
+          <div class="form-group">
+            <label class="form-label" for="currentLocation">Where is the item now?</label>
+            <input class="form-input" id="currentLocation" type="text"
+              placeholder="e.g. Handed to security, kept at my hostel, student centre reception…" maxlength="120"/>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Item Photo</label>
+            <div class="upload-zone" id="uploadZone">
+              <input type="file" id="imageFile" accept="image/*"/>
+              <div class="upload-icon">📷</div>
+              <p>Drag &amp; drop or <strong>click to browse</strong></p>
+              <p style="font-size:12px;margin-top:4px;color:var(--text-dim)">JPG, PNG — max 5MB</p>
+              <img class="upload-preview" id="uploadPreview" alt="Preview"/>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="contact">Your Contact Information <span class="required">*</span></label>
+            <input class="form-input" id="contact" type="text"
+              placeholder="Email or phone — e.g. jane.doe@university.edu" required maxlength="120"/>
+          </div>
+
+          <button type="submit" class="btn btn-full" id="submitBtn"
+            style="background:var(--teal);color:#0a0f1e;font-weight:700;padding:14px;border-radius:10px;border:none;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;transition:filter .2s,transform .2s;">
+            🤝 Submit Found Item Report
+          </button>
+        </form>
+      </div>
+
+      <!-- AI matches shown after submission -->
+      <div id="matchSection" style="display:none; margin-top:40px;">
+        <div class="section-header" style="text-align:left; margin-bottom:24px;">
+          <div class="section-tag">AI Matching</div>
+          <h2>Possible Owner Found!</h2>
+          <p>Our AI matched your found item with these existing lost item reports.</p>
+        </div>
+        <div class="items-grid" id="matchGrid"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><span class="logo-icon">◈</span> CampusFind</div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="search.html">Search</a>
+        <a href="report-lost.html">Report Lost</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/firebase-config.js"></script>
+  <script type="module" src="../js/report-found.js"></script>
+  <script src="../js/nav.js"></script>
+</body>
+</html>
